@@ -1,0 +1,148 @@
+<Page
+    x:Class="Unstuck.App.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Unstuck.App.Controls">
+
+    <ScrollViewer Padding="32,24,32,32">
+        <StackPanel MaxWidth="840" Spacing="24" HorizontalAlignment="Stretch">
+
+            <!-- Status Hero Header -->
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Border
+                        CornerRadius="12"
+                        Padding="10,4"
+                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                        BorderBrush="{x:Bind ViewModel.StatusBadgeKind, Mode=OneWay, Converter={StaticResource DiagnosticStatusToBrushConverter}}"
+                        BorderThickness="1">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon
+                                Glyph="{x:Bind ViewModel.StatusBadgeKind, Mode=OneWay, Converter={StaticResource DiagnosticStatusToGlyphConverter}}"
+                                FontSize="12"
+                                Foreground="{x:Bind ViewModel.StatusBadgeKind, Mode=OneWay, Converter={StaticResource DiagnosticStatusToBrushConverter}}" />
+                            <TextBlock
+                                Text="{x:Bind ViewModel.StatusBadgeText, Mode=OneWay}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <TextBlock
+                    Text="{x:Bind ViewModel.Headline, Mode=OneWay}"
+                    Style="{StaticResource TitleTextBlockStyle}"
+                    TextWrapping="Wrap" />
+
+                <TextBlock
+                    Text="{x:Bind ViewModel.Subheadline, Mode=OneWay}"
+                    Style="{StaticResource BodyTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap"
+                    MaxWidth="640"
+                    HorizontalAlignment="Left" />
+
+                <!-- Primary Action & Progress -->
+                <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,6,0,0" VerticalAlignment="Center">
+                    <Button
+                        Content="{x:Bind ViewModel.PrimaryButtonText, Mode=OneWay}"
+                        Command="{x:Bind ViewModel.PrimaryActionCommand}"
+                        Style="{StaticResource AccentButtonStyle}"
+                        Padding="20,9"
+                        AutomationProperties.Name="Check my connection" />
+
+                    <Button
+                        Content="View full diagnostics"
+                        Command="{x:Bind ViewModel.ViewDiagnosticsCommand}"
+                        Visibility="{x:Bind ViewModel.HasSessionResult, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                </StackPanel>
+
+                <StackPanel
+                    Spacing="6"
+                    Margin="0,6,0,0"
+                    Visibility="{x:Bind ViewModel.IsInvestigating, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <ProgressBar
+                        Value="{x:Bind ViewModel.ProgressPercent, Mode=OneWay}"
+                        Maximum="100"
+                        Height="4" />
+                    <TextBlock
+                        Text="{x:Bind ViewModel.ProgressMessage, Mode=OneWay}"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Connection Path Visualization -->
+            <StackPanel Spacing="8">
+                <TextBlock
+                    Text="Connection path"
+                    Style="{StaticResource BodyStrongTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <controls:ConnectionPathControl Nodes="{x:Bind ViewModel.Nodes}" />
+            </StackPanel>
+
+            <!-- Quick Connection Strip -->
+            <Grid ColumnSpacing="12" RowSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource UnstuckSubtleTileStyle}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Network" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.NetworkNameText, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{x:Bind ViewModel.ConnectionTypeText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource UnstuckSubtleTileStyle}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Signal &amp; Link" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.SignalText, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind ViewModel.GatewayQuickStatus, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource UnstuckSubtleTileStyle}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="DNS &amp; Internet" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.DnsQuickStatus, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind ViewModel.InternetQuickStatus, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Primary Finding Summary (shown when an issue is found) -->
+            <Border
+                Style="{StaticResource UnstuckSectionCardStyle}"
+                Visibility="{x:Bind ViewModel.PrimaryFinding, Mode=OneWay, Converter={StaticResource NullOrEmptyToVisibilityConverter}}">
+                <StackPanel Spacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE7BA;" FontSize="16" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PrimaryFinding.Title, Mode=OneWay}"
+                            Style="{StaticResource SubtitleTextBlockStyle}" />
+                    </StackPanel>
+
+                    <TextBlock
+                        Text="{x:Bind ViewModel.PrimaryFinding.PlainLanguageExplanation, Mode=OneWay}"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        TextWrapping="Wrap" />
+
+                    <StackPanel Spacing="4" Margin="0,4,0,0">
+                        <TextBlock Text="Likely cause" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.PrimaryFinding.LikelyCause, Mode=OneWay}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="4" Margin="0,4,0,0">
+                        <TextBlock Text="Recommended next step" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.PrimaryFinding.RecommendedNextStep, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

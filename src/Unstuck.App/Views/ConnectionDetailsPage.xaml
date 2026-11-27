@@ -1,0 +1,93 @@
+<Page
+    x:Class="Unstuck.App.Views.ConnectionDetailsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer Padding="32,24,32,32">
+        <StackPanel MaxWidth="840" Spacing="20">
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Connection Details" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock
+                    Text="Current adapter and IP configuration snapshot."
+                    Style="{StaticResource BodyTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource UnstuckSectionCardStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Adapter &amp; Wireless" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                    <Grid RowSpacing="10" ColumnSpacing="24">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Adapter" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.Snapshot.AdapterName, Mode=OneWay}" IsTextSelectionEnabled="True" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Connection type" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.Snapshot.ConnectionType, Mode=OneWay}" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Wi-Fi network (SSID)" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.Snapshot.Ssid, Mode=OneWay}" IsTextSelectionEnabled="True" />
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Signal &amp; band" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Bind ViewModel.SignalDisplay, Mode=OneWay}" />
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Link speed" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Bind ViewModel.LinkSpeedDisplay, Mode=OneWay}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource UnstuckSectionCardStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="IP &amp; DNS Configuration" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                    <Grid RowSpacing="10" ColumnSpacing="24">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="IPv4 address" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.Snapshot.LocalIpAddress, Mode=OneWay}" FontFamily="Consolas" IsTextSelectionEnabled="True" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Subnet mask" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.Snapshot.SubnetMask, Mode=OneWay}" FontFamily="Consolas" IsTextSelectionEnabled="True" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Default gateway" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.Snapshot.DefaultGateway, Mode=OneWay}" FontFamily="Consolas" IsTextSelectionEnabled="True" />
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="DNS servers" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Bind ViewModel.DnsServersDisplay, Mode=OneWay}" FontFamily="Consolas" IsTextSelectionEnabled="True" />
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="DHCP" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Bind ViewModel.DhcpDisplay, Mode=OneWay}" />
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="IPv6 address" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Bind ViewModel.Snapshot.Ipv6Address, Mode=OneWay}" FontFamily="Consolas" IsTextSelectionEnabled="True" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

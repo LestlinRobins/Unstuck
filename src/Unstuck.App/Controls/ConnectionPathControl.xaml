@@ -1,0 +1,65 @@
+<UserControl
+    x:Class="Unstuck.App.Controls.ConnectionPathControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Unstuck.App.ViewModels">
+
+    <Border Style="{StaticResource UnstuckSectionCardStyle}" Padding="20,24">
+        <ItemsControl ItemsSource="{x:Bind Nodes, Mode=OneWay}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Spacing="12" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ConnectionNodeViewModel">
+                    <StackPanel
+                        Orientation="Vertical"
+                        Width="108"
+                        Spacing="8"
+                        AutomationProperties.Name="{x:Bind Label}">
+                        <Grid HorizontalAlignment="Center" Width="52" Height="52">
+                            <Ellipse
+                                Width="52"
+                                Height="52"
+                                Fill="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                Stroke="{x:Bind Status, Mode=OneWay, Converter={StaticResource DiagnosticStatusToBrushConverter}}"
+                                StrokeThickness="2" />
+                            <FontIcon
+                                Glyph="{x:Bind Glyph}"
+                                FontSize="20"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                            <ProgressRing
+                                Width="52"
+                                Height="52"
+                                IsActive="{x:Bind IsActive, Mode=OneWay}"
+                                Visibility="{x:Bind IsActive, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        </Grid>
+
+                        <TextBlock
+                            Text="{x:Bind Label}"
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            HorizontalAlignment="Center"
+                            TextAlignment="Center" />
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="4">
+                            <FontIcon
+                                Glyph="{x:Bind Status, Mode=OneWay, Converter={StaticResource DiagnosticStatusToGlyphConverter}}"
+                                FontSize="11"
+                                Foreground="{x:Bind Status, Mode=OneWay, Converter={StaticResource DiagnosticStatusToBrushConverter}}" />
+                            <TextBlock
+                                Text="{x:Bind StatusText, Mode=OneWay}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Border>
+</UserControl>

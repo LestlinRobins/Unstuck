@@ -1,0 +1,24 @@
+# Build & Test Artifacts
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+TestResults/
+*.trx
+*.coverage
+
+# Packaging / MSIX
+AppPackages/
+BundleArtifacts/
+*.msix
+*.msixbundle
+*.appx
+*.cer
+*.pfx
+
+# Logs & Local Data
+*.log

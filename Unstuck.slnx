@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Unstuck.App/Unstuck.App.csproj" />
+    <Project Path="src/Unstuck.Core/Unstuck.Core.csproj" />
+    <Project Path="src/Unstuck.Platform.Windows/Unstuck.Platform.Windows.csproj" />
+    <Project Path="src/Unstuck.Tests/Unstuck.Tests.csproj" />
+  </Folder>
+</Solution>
