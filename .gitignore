@@ -11,9 +11,11 @@ TestResults/
 *.trx
 *.coverage
 
-# Packaging / MSIX
+# Packaging / MSIX / Installers
 AppPackages/
 BundleArtifacts/
+dist/
+Output/
 *.msix
 *.msixbundle
 *.appx
