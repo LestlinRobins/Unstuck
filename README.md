@@ -23,6 +23,16 @@ When your internet drops, Windows often says *"Connected, no internet"* without 
 
 ---
 
+## Download & Install
+
+1. Go to the [**Latest Release**](https://github.com/LestlinRobins/Unstuck/releases/latest) on GitHub.
+2. Download either:
+   - **`UnstuckSetup.exe`** *(recommended)* — Run the installer to add Start Menu shortcuts and Windows *Installed apps* support.
+   - **`Unstuck-0.1.0-win-x64.zip`** *(portable)* — Extract anywhere and run `Unstuck.App.exe` directly (no .NET runtime installation required).
+3. *(If Windows SmartScreen appears on an unsigned open-source build, click **More info → Run anyway**.)*
+
+---
+
 ## Key Features
 
 - **Integrated "Is It Just Me?" Diagnosis** — Automatically correlates your PC, local network, router/gateway, DNS, and external services to tell you whether the issue is on your PC, your router, your ISP, or a specific website.
