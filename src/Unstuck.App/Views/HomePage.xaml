@@ -81,6 +81,22 @@
                 <controls:ConnectionPathControl Nodes="{x:Bind ViewModel.Nodes}" />
             </StackPanel>
 
+            <!-- Integrated "Is it just me?" Scope Callout -->
+            <Border
+                Style="{StaticResource UnstuckSectionCardStyle}"
+                Visibility="{x:Bind ViewModel.IsItJustMeSummary, Mode=OneWay, Converter={StaticResource NullOrEmptyToVisibilityConverter}}">
+                <StackPanel Spacing="6">
+                    <TextBlock
+                        Text="Is it just me?"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock
+                        Text="{x:Bind ViewModel.IsItJustMeSummary, Mode=OneWay}"
+                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
             <!-- Quick Connection Strip -->
             <Grid ColumnSpacing="12" RowSpacing="12">
                 <Grid.ColumnDefinitions>

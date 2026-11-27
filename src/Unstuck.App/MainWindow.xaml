@@ -47,6 +47,11 @@
                         <FontIcon Glyph="&#xE968;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <NavigationViewItem Content="Speed Test" Tag="SpeedTest" AutomationProperties.Name="Speed Test">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xEC4A;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <NavigationViewItem Content="History" Tag="History" AutomationProperties.Name="History">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE81C;" />

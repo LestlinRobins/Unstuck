@@ -41,6 +41,7 @@ public partial class App : Application
         services.AddSingleton<IDiagnosisInterpreter, RulesBasedDiagnosisInterpreter>();
         services.AddSingleton<IDiagnosticEngine, ConnectivityDiagnosticEngine>();
         services.AddSingleton<ITroubleshootingService, WindowsTroubleshootingService>();
+        services.AddSingleton<ISpeedTestService, WindowsSpeedTestService>();
 
         services.AddSingleton<IHistoryService, JsonHistoryService>();
         services.AddSingleton<ISettingsService, JsonSettingsService>();
@@ -57,6 +58,7 @@ public partial class App : Application
             nav.Register("Home", typeof(HomePage));
             nav.Register("Diagnostics", typeof(DiagnosticsPage));
             nav.Register("Details", typeof(ConnectionDetailsPage));
+            nav.Register("SpeedTest", typeof(SpeedTestPage));
             nav.Register("History", typeof(HistoryPage));
             nav.Register("Settings", typeof(SettingsPage));
             return nav;
@@ -67,6 +69,7 @@ public partial class App : Application
         services.AddSingleton<HomeViewModel>();
         services.AddSingleton<DiagnosticsViewModel>();
         services.AddSingleton<ConnectionDetailsViewModel>();
+        services.AddSingleton<SpeedTestViewModel>();
         services.AddSingleton<HistoryViewModel>();
         services.AddSingleton<SettingsViewModel>();
 

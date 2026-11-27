@@ -39,6 +39,7 @@ public sealed class DiagnosticSession
     public ConnectionOverallState OverallState { get; init; }
     public string Headline { get; init; } = string.Empty;
     public string Subheadline { get; init; } = string.Empty;
+    public string IsItJustMeSummary { get; init; } = string.Empty;
     public bool IsSimulated { get; init; }
     public string? ScenarioLabel { get; init; }
     public NetworkSnapshot Snapshot { get; init; } = new();

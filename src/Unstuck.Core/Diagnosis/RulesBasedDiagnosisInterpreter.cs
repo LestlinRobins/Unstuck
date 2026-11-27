@@ -47,6 +47,7 @@ public sealed class RulesBasedDiagnosisInterpreter : IDiagnosisInterpreter
                 ConnectionOverallState.NoInternet,
                 "Not connected to a network",
                 "No active Wi-Fi or Ethernet connection was detected.",
+                "This appears to be local to your PC—no active Wi-Fi or Ethernet link was found.",
                 findings);
         }
 
@@ -91,6 +92,7 @@ public sealed class RulesBasedDiagnosisInterpreter : IDiagnosisInterpreter
                 ConnectionOverallState.NoInternet,
                 "Local network setup incomplete",
                 "Your PC could not obtain a valid local network configuration.",
+                "This appears to be local to your PC or router—Windows could not obtain a valid IP configuration.",
                 findings);
         }
 
@@ -130,6 +132,7 @@ public sealed class RulesBasedDiagnosisInterpreter : IDiagnosisInterpreter
                 ConnectionOverallState.LimitedConnection,
                 "Wi-Fi sign-in required",
                 "This network is waiting for you to sign in or accept terms.",
+                "Your PC and local Wi-Fi are working, but the network itself is holding traffic at a sign-in page.",
                 findings);
         }
 
@@ -169,6 +172,7 @@ public sealed class RulesBasedDiagnosisInterpreter : IDiagnosisInterpreter
                 ConnectionOverallState.NoInternet,
                 "Your router is not responding",
                 "Your PC is connected locally, but cannot reach your router or the internet.",
+                "This appears to be on your local network or router—other devices on the same router are likely affected too.",
                 findings);
         }
 
@@ -209,6 +213,7 @@ public sealed class RulesBasedDiagnosisInterpreter : IDiagnosisInterpreter
                 ConnectionOverallState.LimitedConnection,
                 "We found a DNS problem",
                 "Your PC can reach the internet, but it cannot translate website names.",
+                "Your internet connection is reaching external servers, but DNS lookup on this PC or your router is failing.",
                 findings);
         }
 
@@ -248,6 +253,7 @@ public sealed class RulesBasedDiagnosisInterpreter : IDiagnosisInterpreter
                 ConnectionOverallState.NoInternet,
                 "No internet access",
                 "Your PC reaches your router, but traffic is not reaching the internet.",
+                "Your local network looks healthy, but multiple external checks are failing—your ISP or an upstream connection may be experiencing a problem.",
                 findings);
         }
 
@@ -277,6 +283,7 @@ public sealed class RulesBasedDiagnosisInterpreter : IDiagnosisInterpreter
                 ConnectionOverallState.LimitedConnection,
                 "Secure web connections are failing",
                 "Basic connectivity works, but encrypted HTTPS requests could not complete.",
+                "Your network is reaching the internet, but something on this PC (such as clock, proxy, VPN, or antivirus) is interfering with HTTPS.",
                 findings);
         }
 
@@ -302,6 +309,7 @@ public sealed class RulesBasedDiagnosisInterpreter : IDiagnosisInterpreter
                 ConnectionOverallState.Unstable,
                 "Your DNS lookup is inconsistent",
                 "Some website names resolved while others failed.",
+                "Your internet is reachable, but DNS lookups are inconsistent—this may be your DNS server or a specific domain.",
                 findings);
         }
 
@@ -342,14 +350,16 @@ public sealed class RulesBasedDiagnosisInterpreter : IDiagnosisInterpreter
                 ConnectionOverallState.Unstable,
                 "Your connection is unstable",
                 "Internet access is working, but signal quality or latency may affect performance.",
+                "You can reach external services, but local Wi-Fi signal or line stability is degraded.",
                 findings);
         }
 
         // 10. All checks healthy (Note: even if gateway ICMP was blocked, if IP + DNS + HTTPS all succeeded, connection is healthy!)
         return new DiagnosisOutcome(
             ConnectionOverallState.Connected,
-            "Everything looks good",
-            "Your computer is connected and reaching the internet normally.",
+            "Your connection looks healthy",
+            "All the connectivity checks we performed passed. If you're still experiencing a problem, it may be specific to an application, website, or service.",
+            "It's likely not your internet—your PC, router, DNS, and external services all responded normally.",
             findings);
     }
 }

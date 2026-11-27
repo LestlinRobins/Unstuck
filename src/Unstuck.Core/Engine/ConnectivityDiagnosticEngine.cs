@@ -108,7 +108,7 @@ public sealed class ConnectivityDiagnosticEngine : IDiagnosticEngine
                 Severity = DiagnosticStatus.Failed
             });
 
-            return BuildSession(startedAt, ConnectionOverallState.NoInternet, "Not connected to a network", "No active Wi-Fi or Ethernet connection was detected.", snapshot, results, findings);
+            return BuildSession(startedAt, ConnectionOverallState.NoInternet, "Not connected to a network", "No active Wi-Fi or Ethernet connection was detected.", "This appears to be local to your PC—no active Wi-Fi or Ethernet link was found.", snapshot, results, findings);
         }
 
         // STEP 2: Local Network Configuration
@@ -157,7 +157,7 @@ public sealed class ConnectivityDiagnosticEngine : IDiagnosticEngine
                 Severity = DiagnosticStatus.Failed
             });
 
-            return BuildSession(startedAt, ConnectionOverallState.NoInternet, "Local network setup incomplete", "Your PC could not obtain a valid local network configuration.", snapshot, results, findings);
+            return BuildSession(startedAt, ConnectionOverallState.NoInternet, "Local network setup incomplete", "Your PC could not obtain a valid local network configuration.", "This appears to be local to your PC or router—Windows could not obtain a valid IP configuration.", snapshot, results, findings);
         }
 
         // STEP 3: Router / Gateway
@@ -347,7 +347,7 @@ public sealed class ConnectivityDiagnosticEngine : IDiagnosticEngine
             httpsOutcome,
             stabilityOutcome));
 
-        return BuildSession(startedAt, outcome.OverallState, outcome.Headline, outcome.Subheadline, snapshot, results, [.. outcome.Findings]);
+        return BuildSession(startedAt, outcome.OverallState, outcome.Headline, outcome.Subheadline, outcome.IsItJustMeSummary, snapshot, results, [.. outcome.Findings]);
     }
 
     private static void AddSkippedSteps(
@@ -390,6 +390,7 @@ public sealed class ConnectivityDiagnosticEngine : IDiagnosticEngine
         ConnectionOverallState overall,
         string headline,
         string subheadline,
+        string isItJustMeSummary,
         NetworkSnapshot snapshot,
         List<DiagnosticResult> results,
         List<Finding> findings)
@@ -402,6 +403,7 @@ public sealed class ConnectivityDiagnosticEngine : IDiagnosticEngine
             OverallState = overall,
             Headline = headline,
             Subheadline = subheadline,
+            IsItJustMeSummary = isItJustMeSummary,
             IsSimulated = false,
             ScenarioLabel = "Live",
             Snapshot = snapshot,

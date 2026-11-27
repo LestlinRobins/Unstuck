@@ -1,0 +1,82 @@
+<Page
+    x:Class="Unstuck.App.Views.SpeedTestPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Unstuck.App.Controls">
+
+    <ScrollViewer Padding="32,24,32,32">
+        <StackPanel MaxWidth="840" Spacing="24">
+
+            <TextBlock Text="Speed Test" Style="{StaticResource TitleTextBlockStyle}" />
+
+            <InfoBar
+                IsOpen="{x:Bind ViewModel.HasError, Mode=TwoWay}"
+                Severity="Error"
+                Title="Speed test failed"
+                Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
+                IsClosable="True" />
+
+            <!-- Speedometer Gauge -->
+            <Border Style="{StaticResource UnstuckSectionCardStyle}" Padding="20,16">
+                <controls:SpeedGaugeControl
+                    ValueMbps="{x:Bind ViewModel.GaugeMbps, Mode=OneWay}"
+                    PhaseLabel="{x:Bind ViewModel.GaugePhaseLabel, Mode=OneWay}" />
+            </Border>
+
+            <!-- Metric Tiles -->
+            <Grid ColumnSpacing="12" RowSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource UnstuckSectionCardStyle}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Download" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.DownloadMbpsDisplay, Mode=OneWay}" Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock Text="10 MB sample" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource UnstuckSectionCardStyle}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Upload" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.UploadMbpsDisplay, Mode=OneWay}" Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock Text="4 MB sample" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource UnstuckSectionCardStyle}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Latency" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.LatencyDisplay, Mode=OneWay}" Style="{StaticResource TitleTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind ViewModel.JitterDisplay, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Action & Progress -->
+            <StackPanel Spacing="10">
+                <Button
+                    Content="{x:Bind ViewModel.PrimaryButtonText, Mode=OneWay}"
+                    Command="{x:Bind ViewModel.StartOrCancelCommand}"
+                    Style="{StaticResource AccentButtonStyle}"
+                    Padding="20,9"
+                    AutomationProperties.Name="Start speed test" />
+
+                <ProgressBar
+                    Value="{x:Bind ViewModel.ProgressPercent, Mode=OneWay}"
+                    Maximum="100"
+                    Height="4"
+                    Visibility="{x:Bind ViewModel.IsRunning, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                <TextBlock
+                    Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -19,6 +19,7 @@ public sealed record DiagnosisOutcome(
     ConnectionOverallState OverallState,
     string Headline,
     string Subheadline,
+    string IsItJustMeSummary,
     IReadOnlyList<Finding> Findings);
 
 public interface IDiagnosisInterpreter

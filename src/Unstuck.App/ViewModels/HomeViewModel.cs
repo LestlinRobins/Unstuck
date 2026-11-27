@@ -55,7 +55,10 @@ public sealed partial class HomeViewModel : ObservableObject
     private string _headline = "Ready to check your connection";
 
     [ObservableProperty]
-    private string _subheadline = "Run a quick, local diagnostic to see how your network is performing.";
+    private string _subheadline = "Run a quick, local diagnostic to see what's wrong and whether it's on your end.";
+
+    [ObservableProperty]
+    private string _isItJustMeSummary = string.Empty;
 
     [ObservableProperty]
     private string _statusBadgeText = "Ready";
@@ -231,6 +234,7 @@ public sealed partial class HomeViewModel : ObservableObject
         OverallState = session.OverallState;
         Headline = session.Headline;
         Subheadline = session.Subheadline;
+        IsItJustMeSummary = session.IsItJustMeSummary;
         HasSessionResult = true;
         PrimaryFinding = session.Findings.FirstOrDefault();
 

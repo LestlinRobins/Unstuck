@@ -1,0 +1,67 @@
+<UserControl
+    x:Class="Unstuck.App.Controls.SpeedGaugeControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Width="260" Height="220" HorizontalAlignment="Center">
+        <!-- Background Track Arc -->
+        <Path
+            x:Name="TrackPath"
+            Stroke="{ThemeResource SubtleFillColorTertiaryBrush}"
+            StrokeThickness="14"
+            StrokeStartLineCap="Round"
+            StrokeEndLineCap="Round" />
+
+        <!-- Active Value Arc -->
+        <Path
+            x:Name="ActivePath"
+            Stroke="{ThemeResource AccentFillColorDefaultBrush}"
+            StrokeThickness="14"
+            StrokeStartLineCap="Round"
+            StrokeEndLineCap="Round" />
+
+        <!-- Scale Tick Labels -->
+        <Canvas x:Name="LabelsCanvas" Width="260" Height="220" />
+
+        <!-- Rotating Needle -->
+        <Canvas Width="260" Height="220">
+            <Rectangle
+                x:Name="NeedleRect"
+                Width="4"
+                Height="74"
+                RadiusX="2"
+                RadiusY="2"
+                Fill="{ThemeResource TextFillColorPrimaryBrush}"
+                Canvas.Left="128"
+                Canvas.Top="56">
+                <Rectangle.RenderTransform>
+                    <RotateTransform x:Name="NeedleRotate" CenterX="2" CenterY="74" Angle="-120" />
+                </Rectangle.RenderTransform>
+            </Rectangle>
+            <Ellipse
+                Width="12"
+                Height="12"
+                Fill="{ThemeResource AccentFillColorDefaultBrush}"
+                Canvas.Left="124"
+                Canvas.Top="124" />
+        </Canvas>
+
+        <!-- Center Readout -->
+        <StackPanel
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Margin="0,0,0,10"
+            Spacing="2">
+            <TextBlock
+                Text="{x:Bind FormattedValue, Mode=OneWay}"
+                FontSize="28"
+                FontWeight="SemiBold"
+                HorizontalAlignment="Center" />
+            <TextBlock
+                Text="{x:Bind PhaseLabel, Mode=OneWay}"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                HorizontalAlignment="Center" />
+        </StackPanel>
+    </Grid>
+</UserControl>
