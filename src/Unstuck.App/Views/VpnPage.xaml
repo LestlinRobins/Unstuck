@@ -1,0 +1,95 @@
+<Page
+    x:Class="Unstuck.App.Views.VpnPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:interfaces="using:Unstuck.Core.Interfaces">
+
+    <ScrollViewer Padding="32,24,32,32">
+        <StackPanel MaxWidth="840" Spacing="20">
+
+            <Grid>
+                <StackPanel Spacing="4">
+                    <TextBlock Text="VPN &amp; Proxy" Style="{StaticResource TitleTextBlockStyle}" />
+                    <TextBlock
+                        Text="{x:Bind ViewModel.Summary, Mode=OneWay}"
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Button
+                        Content="Refresh"
+                        Command="{x:Bind ViewModel.RefreshCommand}" />
+                    <Button
+                        Content="Windows VPN settings"
+                        Command="{x:Bind ViewModel.OpenWindowsVpnSettingsCommand}"
+                        Style="{StaticResource AccentButtonStyle}" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Status Tiles -->
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource UnstuckSectionCardStyle}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="VPN Tunnel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.VpnStatusText, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource UnstuckSectionCardStyle}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="System Proxy" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.ProxyStatusText, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Detected VPN / Tunnel Adapters -->
+            <StackPanel Spacing="10">
+                <TextBlock Text="Detected VPN &amp; tunnel adapters" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                <Border
+                    Style="{StaticResource UnstuckSectionCardStyle}"
+                    Visibility="{x:Bind ViewModel.HasAdapters, Mode=OneWay, Converter={StaticResource InvertedBoolToVisibilityConverter}}">
+                    <TextBlock
+                        Text="No VPN or tunnel adapters were found on this PC."
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </Border>
+
+                <ItemsControl
+                    ItemsSource="{x:Bind ViewModel.Adapters}"
+                    Visibility="{x:Bind ViewModel.HasAdapters, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="interfaces:VpnAdapterInfo">
+                            <Border Style="{StaticResource UnstuckSubtleTileStyle}" Margin="0,0,0,8">
+                                <Grid ColumnSpacing="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                        <TextBlock Text="{x:Bind Description}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind IpAddress}" FontFamily="Consolas" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="{x:Bind Status}" Style="{StaticResource CaptionTextBlockStyle}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                        <TextBlock Text="{x:Bind InterfaceType}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" HorizontalAlignment="Right" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

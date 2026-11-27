@@ -42,6 +42,7 @@ public partial class App : Application
         services.AddSingleton<IDiagnosticEngine, ConnectivityDiagnosticEngine>();
         services.AddSingleton<ITroubleshootingService, WindowsTroubleshootingService>();
         services.AddSingleton<ISpeedTestService, WindowsSpeedTestService>();
+        services.AddSingleton<IVpnInspectionService, WindowsVpnInspectionService>();
 
         services.AddSingleton<IHistoryService, JsonHistoryService>();
         services.AddSingleton<ISettingsService, JsonSettingsService>();
@@ -59,6 +60,7 @@ public partial class App : Application
             nav.Register("Diagnostics", typeof(DiagnosticsPage));
             nav.Register("Details", typeof(ConnectionDetailsPage));
             nav.Register("SpeedTest", typeof(SpeedTestPage));
+            nav.Register("Vpn", typeof(VpnPage));
             nav.Register("History", typeof(HistoryPage));
             nav.Register("Settings", typeof(SettingsPage));
             return nav;
@@ -70,6 +72,7 @@ public partial class App : Application
         services.AddSingleton<DiagnosticsViewModel>();
         services.AddSingleton<ConnectionDetailsViewModel>();
         services.AddSingleton<SpeedTestViewModel>();
+        services.AddSingleton<VpnViewModel>();
         services.AddSingleton<HistoryViewModel>();
         services.AddSingleton<SettingsViewModel>();
 

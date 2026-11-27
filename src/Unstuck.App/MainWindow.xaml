@@ -52,6 +52,11 @@
                         <FontIcon Glyph="&#xEC4A;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <NavigationViewItem Content="VPN" Tag="Vpn" AutomationProperties.Name="VPN">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE72E;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <NavigationViewItem Content="History" Tag="History" AutomationProperties.Name="History">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE81C;" />
