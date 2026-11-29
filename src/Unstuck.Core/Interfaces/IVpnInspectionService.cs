@@ -8,8 +8,15 @@ public sealed record VpnAdapterInfo(
     string? IpAddress,
     IReadOnlyList<string> DnsServers);
 
+public sealed record VpnExitInfo(
+    string? PublicIp,
+    string? CountryCode,
+    string? WarpStatus,
+    string? ErrorMessage = null);
+
 public sealed record VpnInspectionResult(
     bool IsVpnActive,
+    string DetectedProvider,
     bool IsProxyConfigured,
     string? ProxyServer,
     IReadOnlyList<VpnAdapterInfo> VpnAdapters,
@@ -19,4 +26,5 @@ public sealed record VpnInspectionResult(
 public interface IVpnInspectionService
 {
     Task<VpnInspectionResult> InspectAsync(CancellationToken cancellationToken = default);
+    Task<VpnExitInfo> CheckExitNodeAsync(CancellationToken cancellationToken = default);
 }

@@ -10,7 +10,7 @@
             <Grid>
                 <TextBlock Text="VPN &amp; Proxy" Style="{StaticResource TitleTextBlockStyle}" VerticalAlignment="Center" />
 
-                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Top">
+                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <Button
                         Content="Refresh"
                         Command="{x:Bind ViewModel.RefreshCommand}" />
@@ -26,12 +26,14 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
                 <Border Grid.Column="0" Style="{StaticResource UnstuckSectionCardStyle}">
                     <StackPanel Spacing="4">
                         <TextBlock Text="VPN Tunnel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         <TextBlock Text="{x:Bind ViewModel.VpnStatusText, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind ViewModel.ProviderText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </StackPanel>
                 </Border>
 
@@ -41,7 +43,33 @@
                         <TextBlock Text="{x:Bind ViewModel.ProxyStatusText, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource UnstuckSectionCardStyle}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Public Exit IP" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{x:Bind ViewModel.ExitIpText, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" FontFamily="Consolas" />
+                        <TextBlock Text="{x:Bind ViewModel.WarpTraceText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
             </Grid>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button
+                    Content="Check exit IP &amp; WARP status"
+                    Command="{x:Bind ViewModel.CheckExitNodeCommand}" />
+            </StackPanel>
+
+            <!-- Popular VPN & Privacy Tools -->
+            <Border Style="{StaticResource UnstuckSectionCardStyle}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Recommended VPN &amp; DNS Tools" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <HyperlinkButton Content="Cloudflare WARP (1.1.1.1)" NavigateUri="https://1.1.1.1/" Padding="0" />
+                        <HyperlinkButton Content="Tailscale" NavigateUri="https://tailscale.com/download" Padding="0" />
+                        <HyperlinkButton Content="Proton VPN" NavigateUri="https://protonvpn.com/download" Padding="0" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
 
             <!-- Detected VPN / Tunnel Adapters -->
             <StackPanel Spacing="10">
