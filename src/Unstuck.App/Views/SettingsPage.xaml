@@ -6,13 +6,7 @@
     <ScrollViewer Padding="32,24,32,32">
         <StackPanel MaxWidth="840" Spacing="20">
 
-            <StackPanel Spacing="4">
-                <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}" />
-                <TextBlock
-                    Text="Appearance, diagnostics, and privacy preferences."
-                    Style="{StaticResource BodyTextBlockStyle}"
-                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-            </StackPanel>
+            <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}" />
 
             <!-- Appearance -->
             <Border Style="{StaticResource UnstuckSectionCardStyle}">
@@ -77,6 +71,20 @@
                         Text="Privacy-first, local-first Windows network diagnostic companion. No account, no telemetry, no cloud or AI dependency."
                         TextWrapping="Wrap"
                         Style="{StaticResource BodyTextBlockStyle}" />
+                    <TextBlock
+                        Text="© 2026 Lestlin Robins. All rights reserved."
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,4,0,0">
+                        <HyperlinkButton
+                            Content="GitHub"
+                            NavigateUri="https://github.com/LestlinRobins/Unstuck"
+                            Padding="0" />
+                        <HyperlinkButton
+                            Content="Buy me a coffee"
+                            NavigateUri="https://buymeacoffee.com/lestlinrobins"
+                            Padding="0" />
+                    </StackPanel>
                 </StackPanel>
             </Border>
 

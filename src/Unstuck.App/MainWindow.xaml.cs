@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Unstuck.App.Services;
+using Unstuck.App.ViewModels;
 using Windows.Graphics;
 
 namespace Unstuck.App;
@@ -19,7 +20,8 @@ public sealed partial class MainWindow : Window
         INavigationService navigationService,
         IThemeService themeService,
         IConsentDialogService consentDialogService,
-        IReportExportService reportExportService)
+        IReportExportService reportExportService,
+        SharedAppState state)
     {
         _navigationService = navigationService;
         _themeService = themeService;
@@ -35,6 +37,7 @@ public sealed partial class MainWindow : Window
         ConfigureWindowSize();
 
         _themeService.Initialize(RootGrid);
+        _themeService.SetTheme(state.Settings.Theme);
         _consentDialogService.Initialize(RootGrid);
         _reportExportService.Initialize(RootGrid, this);
         _navigationService.Initialize(ContentFrame);

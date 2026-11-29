@@ -8,13 +8,7 @@
         <StackPanel MaxWidth="840" Spacing="20">
 
             <Grid>
-                <StackPanel Spacing="4">
-                    <TextBlock Text="History" Style="{StaticResource TitleTextBlockStyle}" />
-                    <TextBlock
-                        Text="Recent diagnostic sessions stored locally."
-                        Style="{StaticResource BodyTextBlockStyle}"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                </StackPanel>
+                <TextBlock Text="History" Style="{StaticResource TitleTextBlockStyle}" VerticalAlignment="Center" />
 
                 <Button
                     Content="Clear history"

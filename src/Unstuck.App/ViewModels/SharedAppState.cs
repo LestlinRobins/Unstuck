@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Unstuck.Core.Interfaces;
 using Unstuck.Core.Models;
+using Unstuck.Core.Storage;
 
 namespace Unstuck.App.ViewModels;
 
@@ -9,7 +10,12 @@ namespace Unstuck.App.ViewModels;
 /// </summary>
 public sealed partial class SharedAppState : ObservableObject
 {
-    public AppSettings Settings { get; } = new();
+    public AppSettings Settings { get; }
+
+    public SharedAppState(ISettingsService settingsService)
+    {
+        Settings = settingsService.Load();
+    }
 
     [ObservableProperty]
     private DiagnosticSession? _latestSession;
