@@ -59,6 +59,27 @@
                     Command="{x:Bind ViewModel.CheckExitNodeCommand}" />
             </StackPanel>
 
+            <!-- Cloudflare WARP Local Control -->
+            <Border Style="{StaticResource UnstuckSectionCardStyle}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Cloudflare WARP" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind ViewModel.WarpControlStatusText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <Button
+                        Grid.Column="1"
+                        Content="{x:Bind ViewModel.WarpButtonText, Mode=OneWay}"
+                        Command="{x:Bind ViewModel.ToggleWarpCommand}"
+                        IsEnabled="{x:Bind ViewModel.IsWarpInstalled, Mode=OneWay}"
+                        Style="{StaticResource AccentButtonStyle}"
+                        VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
             <!-- Popular VPN & Privacy Tools -->
             <Border Style="{StaticResource UnstuckSectionCardStyle}">
                 <StackPanel Spacing="8">

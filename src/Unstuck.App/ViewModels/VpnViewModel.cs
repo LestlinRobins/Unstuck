@@ -2,13 +2,16 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Unstuck.App.Services;
 using Unstuck.Core.Interfaces;
+using Unstuck.Core.Models;
 
 namespace Unstuck.App.ViewModels;
 
 public sealed partial class VpnViewModel : ObservableObject
 {
     private readonly IVpnInspectionService _vpnService;
+    private readonly IConsentDialogService _consentDialog;
 
     public ObservableCollection<VpnAdapterInfo> Adapters { get; } = [];
 
@@ -33,9 +36,22 @@ public sealed partial class VpnViewModel : ObservableObject
     [ObservableProperty]
     private bool _isCheckingExit;
 
-    public VpnViewModel(IVpnInspectionService vpnService)
+    [ObservableProperty]
+    private bool _isWarpInstalled;
+
+    [ObservableProperty]
+    private bool _isWarpConnected;
+
+    [ObservableProperty]
+    private string _warpControlStatusText = "Checking…";
+
+    [ObservableProperty]
+    private string _warpButtonText = "Connect WARP";
+
+    public VpnViewModel(IVpnInspectionService vpnService, IConsentDialogService consentDialog)
     {
         _vpnService = vpnService;
+        _consentDialog = consentDialog;
         _ = RefreshAsync();
     }
 
@@ -55,6 +71,46 @@ public sealed partial class VpnViewModel : ObservableObject
             Adapters.Add(adapter);
         }
         HasAdapters = Adapters.Count > 0;
+
+        var warp = await _vpnService.GetWarpStatusAsync();
+        IsWarpInstalled = warp.IsInstalled;
+        IsWarpConnected = warp.IsConnected;
+        WarpControlStatusText = warp.StatusText;
+        WarpButtonText = warp.IsConnected ? "Disconnect WARP" : "Connect WARP";
+    }
+
+    [RelayCommand]
+    private async Task ToggleWarpAsync()
+    {
+        if (!IsWarpInstalled)
+        {
+            return;
+        }
+
+        var targetConnect = !IsWarpConnected;
+        var action = new TroubleshootingAction
+        {
+            Id = targetConnect ? "warp-connect" : "warp-disconnect",
+            Title = targetConnect ? "Connect Cloudflare WARP" : "Disconnect Cloudflare WARP",
+            Description = targetConnect
+                ? "Connects your local Cloudflare WARP client."
+                : "Disconnects your local Cloudflare WARP client.",
+            WhatItDoes = $"Runs warp-cli {(targetConnect ? "connect" : "disconnect")} on your PC.",
+            Kind = TroubleshootingActionKind.AppAction,
+            IsReversible = true,
+            RequiresConfirmation = true
+        };
+
+        var approved = await _consentDialog.ConfirmActionAsync(action);
+        if (!approved)
+        {
+            return;
+        }
+
+        WarpControlStatusText = targetConnect ? "Connecting…" : "Disconnecting…";
+        var (_, message) = await _vpnService.SetWarpConnectedAsync(targetConnect);
+        WarpControlStatusText = message;
+        await RefreshAsync();
     }
 
     [RelayCommand]

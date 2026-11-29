@@ -23,8 +23,15 @@ public sealed record VpnInspectionResult(
     string Summary,
     DateTimeOffset CheckedAt);
 
+public sealed record WarpCliStatus(
+    bool IsInstalled,
+    bool IsConnected,
+    string StatusText);
+
 public interface IVpnInspectionService
 {
     Task<VpnInspectionResult> InspectAsync(CancellationToken cancellationToken = default);
     Task<VpnExitInfo> CheckExitNodeAsync(CancellationToken cancellationToken = default);
+    Task<WarpCliStatus> GetWarpStatusAsync(CancellationToken cancellationToken = default);
+    Task<(bool Succeeded, string Message)> SetWarpConnectedAsync(bool connect, CancellationToken cancellationToken = default);
 }

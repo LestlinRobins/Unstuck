@@ -118,6 +118,90 @@ public sealed class WindowsVpnInspectionService : IVpnInspectionService
         }
     }
 
+    public async Task<WarpCliStatus> GetWarpStatusAsync(CancellationToken cancellationToken = default)
+    {
+        var exe = FindWarpCli();
+        if (exe is null)
+        {
+            return new WarpCliStatus(false, false, "Cloudflare WARP is not installed");
+        }
+
+        var (ok, output) = await RunWarpCliAsync(exe, "status", cancellationToken);
+        if (!ok)
+        {
+            return new WarpCliStatus(true, false, string.IsNullOrWhiteSpace(output) ? "Unavailable" : output);
+        }
+
+        var isConnected = output.Contains("Connected", StringComparison.OrdinalIgnoreCase)
+                          && !output.Contains("Disconnected", StringComparison.OrdinalIgnoreCase);
+        return new WarpCliStatus(true, isConnected, isConnected ? "Connected" : "Disconnected");
+    }
+
+    public async Task<(bool Succeeded, string Message)> SetWarpConnectedAsync(bool connect, CancellationToken cancellationToken = default)
+    {
+        var exe = FindWarpCli();
+        if (exe is null)
+        {
+            return (false, "Cloudflare WARP (warp-cli.exe) was not found.");
+        }
+
+        var arg = connect ? "connect" : "disconnect";
+        var (ok, output) = await RunWarpCliAsync(exe, arg, cancellationToken);
+        return ok
+            ? (true, connect ? "Cloudflare WARP connected." : "Cloudflare WARP disconnected.")
+            : (false, string.IsNullOrWhiteSpace(output) ? $"warp-cli {arg} failed." : output);
+    }
+
+    private static string? FindWarpCli()
+    {
+        var defaultPath = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+            "Cloudflare",
+            "Cloudflare WARP",
+            "warp-cli.exe");
+        return File.Exists(defaultPath) ? defaultPath : null;
+    }
+
+    private static async Task<(bool Ok, string Output)> RunWarpCliAsync(
+        string exePath,
+        string argument,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var process = new Process
+            {
+                StartInfo = new ProcessStartInfo
+                {
+                    FileName = exePath,
+                    Arguments = argument,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true
+                }
+            };
+
+            process.Start();
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            timeoutCts.CancelAfter(TimeSpan.FromSeconds(8));
+            await process.WaitForExitAsync(timeoutCts.Token);
+
+            var stdout = await process.StandardOutput.ReadToEndAsync(cancellationToken);
+            var stderr = await process.StandardError.ReadToEndAsync(cancellationToken);
+            var text = string.IsNullOrWhiteSpace(stdout) ? stderr : stdout;
+            return (process.ExitCode == 0, text.Trim());
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            return (false, ex.Message);
+        }
+    }
+
     private static string DetectProvider(IReadOnlyList<VpnAdapterInfo> adapters)
     {
         foreach (var adapter in adapters.Where(a => string.Equals(a.Status, "Up", StringComparison.OrdinalIgnoreCase)))
