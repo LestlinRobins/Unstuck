@@ -1,0 +1,53 @@
+name: Build & Release Unstuck
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.1.1)"
+        required: true
+        default: "v0.1.1"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Run unit tests
+        run: dotnet test src/Unstuck.Tests/Unstuck.Tests.csproj -c Release
+
+      - name: Publish self-contained win-x64
+        run: |
+          dotnet publish src/Unstuck.App/Unstuck.App.csproj `
+            -c Release -p:Platform=x64 -r win-x64 --self-contained true `
+            -o dist/Unstuck-win-x64
+
+      - name: Package portable ZIP
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ github.event.inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $zipName = "Unstuck-$tag-win-x64.zip"
+          Compress-Archive -Path "dist/Unstuck-win-x64/*" -DestinationPath $zipName -Force
+          echo "RELEASE_TAG=$tag" >> $env:GITHUB_ENV
+          echo "ZIP_NAME=$zipName" >> $env:GITHUB_ENV
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: Unstuck ${{ env.RELEASE_TAG }}
+          generate_release_notes: true
+          files: ${{ env.ZIP_NAME }}
